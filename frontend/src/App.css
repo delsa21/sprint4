@@ -1,0 +1,235 @@
+:root {
+  --bg: #fffdf7;
+  --sand: #f5e8cc;
+  --sand-dark: #dfc99a;
+  --blue: #89c4e1;
+  --blue-light: #e8f4fb;
+  --blue-dark: #5aaacf;
+  --text: #5a4a38;
+  --text-light: #a89880;
+  --border: #ecdfc8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: #c8e8f5;
+  padding: 2rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #4a8fb0;
+  margin-bottom: 0.3rem;
+}
+
+.app-subtitle {
+  color: #9a8870;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+
+.pattern-badges {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 0.25rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.observer-badge {
+  background: #e8f4fb;
+  color: #4a8fb0;
+}
+
+.factory-badge {
+  background: #fdf0d8;
+  color: #9a7040;
+}
+
+.graphql-badge {
+  background: #f5e8cc;
+  color: #8a6040;
+}
+
+.app-main {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem;
+  color: var(--text-light);
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--border);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-state {
+  background: #fff5f5;
+  border: 1px solid #fdd;
+  border-radius: 10px;
+  padding: 1.25rem;
+  text-align: center;
+  color: #c05050;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.error-hint {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.results-count {
+  font-size: 0.88rem;
+  color: var(--text-light);
+}
+
+.results-count strong {
+  color: var(--text);
+}
+
+.active-query {
+  font-family: monospace;
+  font-size: 0.72rem;
+  background: #e8f4fb;
+  color: #5aaacf;
+  padding: 0.25rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid #c8e8f5;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.empty-icon {
+  font-size: 2.5rem;
+}
+.empty-hint {
+  font-size: 0.82rem;
+}
+
+.app-footer {
+  background: #fdf5e8;
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 2rem;
+}
+
+.pattern-docs {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.pattern-doc h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: #4a8fb0;
+}
+
+.pattern-doc p {
+  font-size: 0.76rem;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+.pattern-doc code {
+  font-family: monospace;
+  font-size: 0.74rem;
+  background: #e8f4fb;
+  padding: 1px 4px;
+  border-radius: 3px;
+  color: #5aaacf;
+}
+
+@media (max-width: 768px) {
+  .app-title {
+    font-size: 1.5rem;
+  }
+  .app-main {
+    padding: 1rem;
+  }
+  .cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+  .pattern-docs {
+    grid-template-columns: 1fr;
+  }
+  .results-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+

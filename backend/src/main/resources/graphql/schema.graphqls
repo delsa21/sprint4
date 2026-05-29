@@ -1,0 +1,115 @@
+# Schema GraphQL - Sistema de Catálogo (Películas y Libros)
+
+# Tipo base para elementos del catálogo
+interface CatalogItem {
+    id: ID!
+    title: String!
+    description: String
+    category: String!
+    rating: Float
+    createdAt: String
+}
+
+# Tipo Movie
+type Movie implements CatalogItem {
+    id: ID!
+    title: String!
+    description: String
+    category: String!
+    rating: Float
+    createdAt: String
+    director: String
+    duration: Int
+    genre: String
+    imageUrl: String
+}
+
+# Tipo Book
+type Book implements CatalogItem {
+    id: ID!
+    title: String!
+    description: String
+    category: String!
+    rating: Float
+    createdAt: String
+    author: String
+    pages: Int
+    genre: String
+    isbn: String
+    imageUrl: String
+}
+
+# Tipo de respuesta unificada para búsqueda dinámica
+type SearchResult {
+    type: String!
+    movie: Movie
+    book: Book
+}
+
+# Estadísticas del catálogo
+type CatalogStats {
+    totalMovies: Int!
+    totalBooks: Int!
+    averageMovieRating: Float
+    averageBookRating: Float
+    genres: [String!]!
+}
+
+# Queries disponibles
+type Query {
+    # Obtener todas las películas
+    movies: [Movie!]!
+
+    # Obtener película por ID
+    movie(id: ID!): Movie
+
+    # Buscar películas por género
+    moviesByGenre(genre: String!): [Movie!]!
+
+    # Buscar películas por rating mínimo
+    moviesByRating(minRating: Float!): [Movie!]!
+
+    # Obtener todos los libros
+    books: [Book!]!
+
+    # Obtener libro por ID
+    book(id: ID!): Book
+
+    # Buscar libros por autor
+    booksByAuthor(author: String!): [Book!]!
+
+    # Buscar libros por género
+    booksByGenre(genre: String!): [Book!]!
+
+    # Búsqueda dinámica unificada (películas + libros) por término
+    search(term: String!, category: String): [SearchResult!]!
+
+    # Estadísticas generales del catálogo
+    catalogStats: CatalogStats!
+}
+
+# Mutaciones
+type Mutation {
+    # Agregar una película
+    addMovie(
+        title: String!
+        description: String
+        director: String
+        duration: Int
+        genre: String
+        rating: Float
+        imageUrl: String
+    ): Movie!
+
+    # Agregar un libro
+    addBook(
+        title: String!
+        description: String
+        author: String
+        pages: Int
+        genre: String
+        rating: Float
+        isbn: String
+        imageUrl: String
+    ): Book!
+}
