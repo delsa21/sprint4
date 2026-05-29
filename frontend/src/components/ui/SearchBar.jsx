@@ -21,14 +21,6 @@ function SearchBar({ onSearch, onCategoryChange, currentCategory, stats }) {
           <span className="stat">{stats.totalMovies} películas</span>
           <span className="stat-divider">·</span>
           <span className="stat">{stats.totalBooks} libros</span>
-          {stats.averageMovieRating && (
-            <>
-              <span className="stat-divider">·</span>
-              <span className="stat">
-                Promedio: {stats.averageMovieRating.toFixed(1)}
-              </span>
-            </>
-          )}
         </div>
       )}
 
